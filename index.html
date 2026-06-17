@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Denthus — Odontología Integral | La Serena</title>
+  <meta name="description" content="Centro de atención odontológica integral, implantología y estética en La Serena. Primera clínica en Chile certificada ISO 9001.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    :root {
+      --white:      #FFFFFF;
+      --ice:        #F2F9FC;
+      --sky-ultra:  #E3F5FB;
+      --sky-light:  #B3E3F1;
+      --sky:        #4BBDD6;
+      --sky-mid:    #2A9EC0;
+      --sky-deep:   #1A7A9A;
+      --navy:       #0D4A60;
+      --dark:       #0A2535;
+      --text:       #1C3A4A;
+      --text-light: #4A6B7A;
+      --border:     rgba(75,189,214,0.18);
+      --topbar-h:   42px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: transparent;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--ice); }
+    ::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 2px; }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* ======= TOPBAR ======= */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1001;
+      height: var(--topbar-h);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(75,189,214,0.22);
+      box-shadow: 0 1px 8px rgba(75,189,214,0.08);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 1rem;
+      padding: 0 2.5rem;
+      max-width: 1340px;
+      margin: 0 auto;
+    }
+    .topbar-addr {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    .topbar-contacts {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .topbar-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+    .topbar-contact {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .topbar-contact:hover { color: var(--sky-deep); }
+    .topbar-contact.wa { color: #1a9e45; }
+    .topbar-contact.wa:hover { color: #0e7a32; }
+
+    /* ======= NAVBAR ======= */
+    nav {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.25rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 0.875rem 4rem;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 24px rgba(75,189,214,0.10);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    .nav-logo-img {
+      height: 54px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+      transition: filter 0.4s;
+    }
+    nav.scrolled .nav-logo-img { filter: none; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.88);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+    nav.scrolled .nav-links a { color: var(--text); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1.5px;
+      background: var(--sky);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--sky-light); }
+    nav.scrolled .nav-links a:hover { color: var(--sky-deep); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      background: var(--sky) !important;
+      color: #fff !important;
+      padding: 0.6rem 1.5rem !important;
+      border-radius: 50px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.01em !important;
+      transition: all 0.3s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: var(--sky-deep) !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 6px 20px rgba(75,189,214,0.40) !important;
+    }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.4rem;
+      gap: 5px;
+    }
+    .hamburger-line {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+    nav.scrolled .hamburger-line { background: var(--navy); }
+
+    /* ======= MOBILE MENU ======= */
+    .mobile-menu {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.99);
+      backdrop-filter: blur(20px);
+      z-index: 1002;
+      padding: 5rem 2rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transform: translateY(-100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 8px 32px rgba(75,189,214,0.12);
+    }
+    .mobile-close-btn {
+      position: absolute;
+      top: 1rem; right: 1.25rem;
+      background: var(--sky-ultra);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .mobile-close-btn:hover { background: var(--sky-light); }
+    /* Hamburger → ✕ animation */
+    .nav-hamburger.open .hamburger-line:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .nav-hamburger.open .hamburger-line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    .nav-hamburger.open .hamburger-line:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--sky-ultra);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--sky-deep); }
+    .mobile-cta-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .mobile-cta {
+      flex: 1;
+      text-align: center;
+      padding: 0.875rem !important;
+      border-radius: 12px !important;
+      font-weight: 700 !important;
+      border-bottom: none !important;
+      font-size: 0.875rem !important;
+    }
+    .mobile-cta-call { background: var(--sky); color: #fff !important; }
+    .mobile-cta-wa { background: #25D366; color: #fff !important; }
+
+    /* ======= SHARED ======= */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--sky-mid);
+      margin-bottom: 1rem;
+    }
+    .h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--dark);
+      margin-bottom: 1.25rem;
+    }
+    .h2 .accent { color: var(--sky-mid); }
+    .lead {
+      color: var(--text-light);
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      max-width: 560px;
+    }
+    .rv   { opacity: 0; transform: translateY(28px); }
+    .rv-l { opacity: 0; transform: translateX(-36px); }
+    .rv-r { opacity: 0; transform: translateX(36px); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--sky);
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background: var(--sky-deep);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(75,189,214,0.40);
+    }
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      transition: all 0.3s;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.22);
+      border-color: rgba(255,255,255,0.65);
+      transform: translateY(-3px);
+    }
+
+    /* ======= HERO (carousel bg + text overlay) ======= */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Carousel background */
+    .hero-carousel-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .hero-carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hero-slide {
+      min-width: 100%;
+      height: 100%;
+      flex-shrink: 0;
+    }
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Dark gradient overlay for text legibility */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(8,28,42,0.42) 0%,
+        rgba(8,28,42,0.55) 50%,
+        rgba(8,28,42,0.72) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Hero text content */
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 2rem;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.30);
+      padding: 0.45rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sky-light);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0;
+      backdrop-filter: blur(8px);
+    }
+    .badge-dot {
+      width: 7px; height: 7px;
+      background: var(--sky-light);
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .hero-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(3rem, 6.5vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.25);
+    }
+    .hero-title .line2 {
+      color: var(--sky-light);
+      display: block;
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.75;
+      max-width: 580px;
+      margin: 0 auto 1.25rem;
+      opacity: 0;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.20);
+    }
+    .hero-iso {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 0.45rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.90);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      backdrop-filter: blur(8px);
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+    }
+
+    /* Hero carousel controls */
+    .hero-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      background: rgba(255,255,255,0.14);
+      border: 1.5px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #fff;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .hero-nav-btn:hover {
+      background: var(--sky);
+      border-color: var(--sky);
+      transform: translateY(-50%) scale(1.08);
+    }
+    .hero-nav-btn.prev { left: 2rem; }
+    .hero-nav-btn.next { right: 2rem; }
+
+    .hero-dots-wrap {
+      position: absolute;
+      bottom: 4.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      gap: 0.55rem;
+      opacity: 0;
+    }
+    .hero-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.40);
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s;
+      padding: 0;
+    }
+    .hero-dot.active {
+      background: #fff;
+      width: 26px;
+      border-radius: 4px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 1.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+    }
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 38px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.65), transparent);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ======= TICKER ======= */
+    .ticker-wrap {
+      background: var(--sky);
+      padding: 0.875rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 30s linear infinite;
+    }
+    .ticker-item {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.92);
+      padding: 0 2rem;
+    }
+    .ticker-sep {
+      color: rgba(255,255,255,0.45);
+      font-size: 0.45rem;
+      align-self: center;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ======= STATS ======= */
+    #stats {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, var(--sky-deep) 0%, var(--sky) 100%);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.15);
+    }
+    .stat-card {
+      background: transparent;
+      padding: 2.75rem 2rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.72);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* ======= SERVICES ======= */
+    #services {
+      padding: 8rem 0;
+      background: rgba(242,249,252,0.55);
+    }
+    .services-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .services-header .lead { margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .svc-card {
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.35s;
+      position: relative;
+    }
+    .svc-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 56px rgba(75,189,214,0.18);
+      border-color: var(--sky-light);
+    }
+    .svc-img-wrap {
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .svc-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .svc-card:hover .svc-img { transform: scale(1.05); }
+    .svc-body {
+      padding: 1.5rem;
+    }
+    .svc-num {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.4rem;
+    }
+    .svc-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .svc-desc {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.65;
+    }
+    .svc-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--sky-deep);
+      background: var(--sky-ultra);
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+    }
+
+    /* ======= REVIEWS ======= */
+    #reviews {
+      padding: 8rem 0;
+      background: rgba(255,255,255,0.58);
+    }
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .reviews-header .lead { margin: 0 auto; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.35s;
+    }
+    .review-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(75,189,214,0.14);
+      border-color: var(--sky-light);
+    }
+    .review-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sky), var(--sky-light));
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .review-card:hover::before { opacity: 1; }
+    .review-quote-mark {
+      position: absolute;
+      top: 1.25rem; right: 1.5rem;
+      font-size: 5.5rem;
+      font-family: Georgia, serif;
+      color: var(--sky-ultra);
+      line-height: 1;
+      user-select: none;
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      margin-bottom: 1rem;
+    }
+    .review-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky-deep), var(--sky));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--dark);
+    }
+    .review-meta {
+      font-size: 0.775rem;
+      color: var(--text-light);
+      margin-top: 0.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .review-stars {
+      color: #F5A623;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.875rem;
+    }
+    .review-text {
+      color: var(--text-light);
+      font-size: 0.9375rem;
+      line-height: 1.78;
+    }
+    .google-icon {
+      display: inline-flex;
+      vertical-align: middle;
+    }
+    .reviews-total {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 3rem;
+      padding: 1.1rem 2.5rem;
+      background: var(--ice);
+      border-radius: 60px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid var(--border);
+    }
+    .reviews-total-score {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .reviews-total-stars { color: #F5A623; font-size: 1.1rem; }
+    .reviews-total-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    /* ======= MAP ======= */
+    #map { padding: 0; }
+    .map-header {
+      background: rgba(227,245,251,0.55);
+      padding: 5rem 0 3.5rem;
+      text-align: center;
+    }
+    .map-details {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .map-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+    .map-detail-icon {
+      width: 44px; height: 44px;
+      background: var(--sky);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .map-detail-label {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+    .map-detail-val {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 0.9375rem;
+      margin-top: 0.15rem;
+    }
+    .map-detail-val a { color: var(--sky-deep); text-decoration: none; }
+    .map-detail-val a:hover { color: var(--sky); }
+    .map-embed { width: 100%; height: 460px; }
+    .map-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ======= CONTACT STRIP ======= */
+    #contact-strip { background: var(--dark); padding: 4rem 0; }
+    .contact-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .contact-strip-text .h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+    .contact-strip-text p { color: rgba(255,255,255,0.5); font-size: 0.9375rem; }
+    .contact-strip-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-cta-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--sky);
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-cta-phone:hover {
+      background: var(--sky-mid);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(75,189,214,0.3);
+    }
+    .btn-cta-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #25D366;
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-cta-wa:hover {
+      background: #1da851;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(37,211,102,0.3);
+    }
+
+    /* ======= FOOTER ======= */
+    footer {
+      background: #060e14;
+      padding: 2.75rem 0;
+      border-top: 1px solid rgba(75,189,214,0.1);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .foot-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    .foot-logo svg { width: 22px; height: 22px; opacity: 0.8; }
+    .foot-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--sky-light);
+      letter-spacing: 0.06em;
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--sky-light); }
+    .footer-copy { color: rgba(255,255,255,0.2); font-size: 0.8rem; }
+
+    /* ======= RESPONSIVE ======= */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      nav { padding: 1.1rem 1.5rem; }
+      nav.scrolled { padding: 0.8rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .h2 { font-size: clamp(1.75rem, 5vw, 2.4rem); }
+      .contact-strip-inner { flex-direction: column; text-align: center; }
+      .contact-strip-actions { justify-content: center; }
+      .hero-nav-btn { width: 42px; height: 42px; font-size: 0.95rem; }
+      .hero-nav-btn.prev { left: 1rem; }
+      .hero-nav-btn.next { right: 1rem; }
+      .topbar-addr { display: none; }
+      .topbar-contact:nth-child(4) { display: none; }
+      /* Menu abre sobre topbar+navbar (~132px) */
+      .mobile-menu { padding-top: 9.5rem; }
+    }
+    @media (max-width: 640px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-num { font-size: 2.1rem; }
+      .map-details { flex-direction: column; align-items: flex-start; padding: 0 1.5rem; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; gap: 1.25rem; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .hero-ctas a { width: 100%; max-width: 280px; justify-content: center; }
+      .reviews-total { flex-wrap: wrap; justify-content: center; padding: 1rem 1.5rem; }
+      .topbar { display: none; }
+      nav { top: 0; }
+      /* Sin topbar, solo navbar (~80px) */
+      .mobile-menu { padding-top: 6rem; }
+      .map-embed { height: 300px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 1.25rem; }
+      .hero-title { font-size: clamp(2.2rem, 8vw, 3rem); }
+      #services, #reviews { padding: 5rem 0; }
+      .hero-nav-btn { display: none; }
+      .map-embed { height: 260px; }
+    }
+    /* Suprimir hover en táctil (evita que las tarjetas queden "pegadas") */
+    @media (hover: none) {
+      .svc-card:hover { transform: none; box-shadow: none; border-color: var(--border); }
+      .review-card:hover { transform: none; box-shadow: none; }
+      .review-card:hover::before { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- =================== TOPBAR =================== -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-addr">📍 Av. Estadio 1648, La Serena</span>
+    <div class="topbar-contacts">
+      <a href="tel:512220457" class="topbar-contact">📞 (51) 2 220 457</a>
+      <div class="topbar-sep"></div>
+      <a href="tel:512219307" class="topbar-contact">(51) 2 219 307</a>
+      <div class="topbar-sep"></div>
+      <a href="https://wa.me/56978499590" class="topbar-contact wa" target="_blank">💬 +56 9 7849 9590</a>
+      <div class="topbar-sep"></div>
+      <a href="mailto:contacto@denthus.cl" class="topbar-contact">✉️ contacto@denthus.cl</a>
+    </div>
+  </div>
+</div>
+
+<!-- =================== NAVBAR =================== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <img src="assets/logo-denthus.png" alt="Clínica Denthus" class="nav-logo-img">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#reviews">Reseñas</a></li>
+    <li><a href="#map">Ubicación</a></li>
+    <li><a href="tel:512220457" class="nav-cta">Agendar cita</a></li>
+  </ul>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Menú">
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close-btn" onclick="closeMobile()" aria-label="Cerrar menú">✕</button>
+  <a href="#services" onclick="closeMobile()">Servicios</a>
+  <a href="#reviews" onclick="closeMobile()">Reseñas Google</a>
+  <a href="#map" onclick="closeMobile()">Cómo llegar</a>
+  <div class="mobile-cta-row">
+    <a href="tel:512220457" class="mobile-cta mobile-cta-call" onclick="closeMobile()">📞 Llamar</a>
+    <a href="https://wa.me/56978499590" class="mobile-cta mobile-cta-wa" onclick="closeMobile()" target="_blank">💬 WhatsApp</a>
+  </div>
+</div>
+
+<!-- =================== HERO (carousel bg + text) =================== -->
+<section id="hero">
+
+  <!-- Carousel images as background -->
+  <div class="hero-carousel-bg">
+    <div class="hero-carousel-track" id="heroTrack">
+      <div class="hero-slide">
+        <img src="assets/carousel-1.jpg" alt="Familia feliz con sonrisa perfecta" loading="eager">
+      </div>
+      <div class="hero-slide">
+        <img src="assets/carousel-2.jpg" alt="Paciente con sonrisa radiante" loading="lazy">
+      </div>
+      <div class="hero-slide">
+        <img src="assets/carousel-3.jpg" alt="Pareja con sonrisas saludables" loading="lazy">
+      </div>
+      <div class="hero-slide">
+        <img src="assets/carousel-4.jpg" alt="Personas felices con dientes perfectos" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark overlay for text legibility -->
+  <div class="hero-overlay"></div>
+
+  <!-- Prev / Next -->
+  <button class="hero-nav-btn prev" id="heroPrev" aria-label="Anterior">&#8592;</button>
+  <button class="hero-nav-btn next" id="heroNext" aria-label="Siguiente">&#8594;</button>
+
+  <!-- Centered text -->
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Centro Odontológico · La Serena
+    </div>
+
+    <h1 class="hero-title">
+      Tu sonrisa,
+      <span class="line2">nuestra pasión.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Centro de atención odontológica integral, implantología y estética dental. Tecnología de vanguardia al servicio de tu salud bucal.
+    </p>
+
+    <div class="hero-iso">
+      🏅 Primera clínica en Chile certificada ISO 9001:2000
+    </div>
+
+    <div class="hero-ctas">
+      <a href="tel:512220457" class="btn-primary">
+        Agendar cita
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="#services" class="btn-outline-white">Ver servicios</a>
+    </div>
+  </div>
+
+  <!-- Slide dots -->
+  <div class="hero-dots-wrap" id="heroDots">
+    <button class="hero-dot active" data-idx="0" aria-label="Slide 1"></button>
+    <button class="hero-dot" data-idx="1" aria-label="Slide 2"></button>
+    <button class="hero-dot" data-idx="2" aria-label="Slide 3"></button>
+    <button class="hero-dot" data-idx="3" aria-label="Slide 4"></button>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint" id="scrollHint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- =================== TICKER =================== -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Ortodoncia</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Implantes Dentales</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Blanqueamiento Dental</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Endodoncia</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Periodoncia</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Odontopediatría</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Cirugía Oral</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Sedación en Odontología</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Ortodoncia</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Implantes Dentales</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Blanqueamiento Dental</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Endodoncia</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Periodoncia</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Odontopediatría</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Cirugía Oral</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Sedación en Odontología</span><span class="ticker-sep"> ◆ </span>
+  </div>
+</div>
+
+<!-- =================== STATS =================== -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card rv">
+        <div class="stat-num">ISO</div>
+        <div class="stat-lbl">Certificación 9001<br>Primeros en Chile</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">+20</div>
+        <div class="stat-lbl">Años de experiencia<br>en La Serena</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">8</div>
+        <div class="stat-lbl">Especialidades<br>odontológicas</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">100%</div>
+        <div class="stat-lbl">Atención personalizada<br>e integral</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== SERVICES =================== -->
+<section id="services">
+  <div class="container">
+    <div class="services-header rv">
+      <span class="tag">Lo que hacemos</span>
+      <h2 class="h2">Nuestros <span class="accent">Servicios</span></h2>
+      <p class="lead">Ofrecemos atención odontológica completa con la más alta tecnología y un equipo de especialistas dedicado a tu salud bucal.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="svc-card rv">
+        <div class="svc-img-wrap">
+          <img class="svc-img" src="assets/svc-ortodoncia.jpg" alt="Ortodoncia" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-num">01 — Ortodoncia</div>
+          <h3 class="svc-title">Ortodoncia</h3>
+          <p class="svc-desc">Alineamos tu dentadura para lograr una sonrisa perfecta y funcional. Brackets tradicionales y alineadores transparentes.</p>
+          <span class="svc-tag">✓ Desde niños hasta adultos</span>
+        </div>
+      </div>
+
+      <div class="svc-card rv">
+        <div class="svc-img-wrap">
+          <img class="svc-img" src="assets/svc-implantes.jpg" alt="Implantes Dentales" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-num">02 — Implantología</div>
+          <h3 class="svc-title">Implantes Dentales</h3>
+          <p class="svc-desc">Recupera dientes perdidos con implantes de titanio de alta calidad. La solución más natural y duradera para tu sonrisa.</p>
+          <span class="svc-tag">✓ Resultados de por vida</span>
+        </div>
+      </div>
+
+      <div class="svc-card rv">
+        <div class="svc-img-wrap">
+          <img class="svc-img" src="assets/svc-blanqueamiento.jpg" alt="Blanqueamiento Dental" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-num">03 — Estética</div>
+          <h3 class="svc-title">Blanqueamiento Dental</h3>
+          <p class="svc-desc">Recupera el brillo natural de tus dientes con tratamiento profesional. Resultados visibles desde la primera sesión.</p>
+          <span class="svc-tag">✓ Sin sensibilidad</span>
+        </div>
+      </div>
+
+      <div class="svc-card rv">
+        <div class="svc-img-wrap">
+          <img class="svc-img" src="assets/svc-periodoncia.jpg" alt="Periodoncia" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-num">04 — Periodontología</div>
+          <h3 class="svc-title">Periodoncia</h3>
+          <p class="svc-desc">Tratamiento especializado de encías y tejidos de soporte. Prevenimos y tratamos la enfermedad periodontal en todas sus etapas.</p>
+          <span class="svc-tag">✓ Encías sanas</span>
+        </div>
+      </div>
+
+      <div class="svc-card rv">
+        <div class="svc-img-wrap">
+          <img class="svc-img" src="assets/svc-endodoncia.jpg" alt="Endodoncia" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-num">05 — Endodontología</div>
+          <h3 class="svc-title">Endodoncia</h3>
+          <p class="svc-desc">Tratamiento de conductos para salvar dientes con pulpa afectada. Procedimiento preciso y sin dolor para preservar tu dentadura.</p>
+          <span class="svc-tag">✓ Salva tu diente natural</span>
+        </div>
+      </div>
+
+      <div class="svc-card rv">
+        <div class="svc-img-wrap">
+          <img class="svc-img" src="assets/svc-cirugia.jpg" alt="Cirugía Oral" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-num">06 — Cirugía Bucal</div>
+          <h3 class="svc-title">Cirugía Oral</h3>
+          <p class="svc-desc">Procedimientos quirúrgicos bucales por especialistas. Extracciones complejas, cirugías de terceros molares y más, con máxima seguridad.</p>
+          <span class="svc-tag">✓ Especialistas certificados</span>
+        </div>
+      </div>
+
+      <div class="svc-card rv">
+        <div class="svc-img-wrap">
+          <img class="svc-img" src="assets/svc-pediatria.jpg" alt="Odontopediatría" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-num">07 — Pediatría Dental</div>
+          <h3 class="svc-title">Odontopediatría</h3>
+          <p class="svc-desc">Atención especializada para niños y adolescentes. Creamos experiencias positivas para que los más pequeños amen cuidar sus dientes.</p>
+          <span class="svc-tag">✓ Ambiente amigable</span>
+        </div>
+      </div>
+
+      <div class="svc-card rv">
+        <div class="svc-img-wrap">
+          <img class="svc-img" src="assets/svc-sedacion.jpg" alt="Sedación Dental" loading="lazy">
+        </div>
+        <div class="svc-body">
+          <div class="svc-num">08 — Sedación</div>
+          <h3 class="svc-title">Sedación en Odontología</h3>
+          <p class="svc-desc">Para pacientes con ansiedad o procedimientos complejos. La sedación consciente permite recibir tratamiento de forma cómoda y sin estrés.</p>
+          <span class="svc-tag">✓ Sin miedo al dentista</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =================== REVIEWS =================== -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header rv">
+      <span class="tag">Reseñas Google</span>
+      <h2 class="h2">Lo que dicen nuestros <span class="accent">pacientes</span></h2>
+      <p class="lead">La confianza de nuestros pacientes es nuestro mayor logro. Esto es lo que nos dicen.</p>
+    </div>
+
+    <div class="reviews-grid">
+
+      <div class="review-card rv">
+        <div class="review-quote-mark">"</div>
+        <div class="review-header">
+          <div class="review-avatar">MG</div>
+          <div>
+            <div class="review-name">María Gabriela S.</div>
+            <div class="review-meta">
+              <span class="google-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+              </span>
+              Google · hace 2 meses
+            </div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Excelente atención desde el primer momento. El doctor me explicó todo el proceso de los implantes con mucha claridad y paciencia. Ya terminé el tratamiento y el resultado es increíble. Totalmente recomendados.</p>
+      </div>
+
+      <div class="review-card rv">
+        <div class="review-quote-mark">"</div>
+        <div class="review-header">
+          <div class="review-avatar" style="background: linear-gradient(135deg,#1a7a9a,#4bbdd6);">JR</div>
+          <div>
+            <div class="review-name">Javier Rodríguez M.</div>
+            <div class="review-meta">
+              <span class="google-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+              </span>
+              Google · hace 3 meses
+            </div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Llevo años yendo a Denthus y siempre la atención es de primera. Mi familia entera se atiende aquí. El ambiente es muy profesional y cómodo. Los doctores son excelentes. Imposible pedir más.</p>
+      </div>
+
+      <div class="review-card rv">
+        <div class="review-quote-mark">"</div>
+        <div class="review-header">
+          <div class="review-avatar" style="background: linear-gradient(135deg,#0d4a60,#2a9ec0);">CP</div>
+          <div>
+            <div class="review-name">Catalina Pereira V.</div>
+            <div class="review-meta">
+              <span class="google-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+              </span>
+              Google · hace 1 mes
+            </div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Me hice el blanqueamiento dental y quedé impresionada con los resultados. El procedimiento fue rápido, sin dolor y con resultados súper visibles desde el primer día. El equipo es muy amable y profesional.</p>
+      </div>
+
+      <div class="review-card rv">
+        <div class="review-quote-mark">"</div>
+        <div class="review-header">
+          <div class="review-avatar" style="background: linear-gradient(135deg,#4bbdd6,#88d8ec);">AL</div>
+          <div>
+            <div class="review-name">Andrés Lara T.</div>
+            <div class="review-meta">
+              <span class="google-icon">
+                <svg width="13" height="13" viewBox="0 0 24 24">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+              </span>
+              Google · hace 4 meses
+            </div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Llevé a mi hijo a ortodoncia y el trato fue excelente. Los doctores son muy pacientes con los niños y explican todo con detalle a los padres. Muy contento con el avance del tratamiento.</p>
+      </div>
+
+    </div>
+
+    <div class="reviews-total rv">
+      <span class="reviews-total-stars">★★★★★</span>
+      <span class="reviews-total-score">5.0</span>
+      <span class="reviews-total-label">en Google Reviews</span>
+      <svg width="18" height="18" viewBox="0 0 24 24">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- =================== MAP =================== -->
+<section id="map">
+  <div class="map-header">
+    <div class="container">
+      <span class="tag rv">Dónde encontrarnos</span>
+      <h2 class="h2 rv">Estamos en <span class="accent">La Serena</span></h2>
+      <div class="map-details rv">
+        <div class="map-detail">
+          <div class="map-detail-icon">📍</div>
+          <div>
+            <div class="map-detail-label">Dirección</div>
+            <div class="map-detail-val">Av. Estadio 1648, La Serena</div>
+          </div>
+        </div>
+        <div class="map-detail">
+          <div class="map-detail-icon">📞</div>
+          <div>
+            <div class="map-detail-label">Teléfonos</div>
+            <div class="map-detail-val">
+              <a href="tel:512220457">(51) 2 220 457</a> &nbsp;·&nbsp;
+              <a href="tel:512219307">(51) 2 219 307</a>
+            </div>
+          </div>
+        </div>
+        <div class="map-detail">
+          <div class="map-detail-icon">💬</div>
+          <div>
+            <div class="map-detail-label">WhatsApp</div>
+            <div class="map-detail-val"><a href="https://wa.me/56978499590" target="_blank">+56 9 7849 9590</a></div>
+          </div>
+        </div>
+        <div class="map-detail">
+          <div class="map-detail-icon">✉️</div>
+          <div>
+            <div class="map-detail-label">Correo</div>
+            <div class="map-detail-val"><a href="mailto:contacto@denthus.cl">contacto@denthus.cl</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-embed">
+    <iframe
+      src="https://maps.google.com/maps?q=Clinica+Denthus+Av+Estadio+1648+La+Serena+Chile&t=&z=16&ie=UTF8&iwloc=&output=embed"
+      title="Ubicación Clínica Denthus — Av. Estadio 1648, La Serena"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+<!-- =================== CONTACT STRIP =================== -->
+<section id="contact-strip">
+  <div class="container">
+    <div class="contact-strip-inner">
+      <div class="contact-strip-text">
+        <div class="h3">¿Listo para tu nueva sonrisa?</div>
+        <p>Contáctanos hoy y agenda tu primera consulta. Te atendemos con calidez y profesionalismo.</p>
+      </div>
+      <div class="contact-strip-actions">
+        <a href="tel:512220457" class="btn-cta-phone">📞 Llamar ahora</a>
+        <a href="https://wa.me/56978499590" class="btn-cta-wa" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FOOTER =================== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#hero" class="foot-logo">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="11" y="2" width="6" height="24" rx="3" fill="#4BBDD6" opacity="0.8"/>
+          <rect x="2" y="11" width="24" height="6" rx="3" fill="#4BBDD6" opacity="0.8"/>
+        </svg>
+        <span class="foot-name">DENTHUS</span>
+      </a>
+      <ul class="footer-links">
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#reviews">Reseñas</a></li>
+        <li><a href="#map">Ubicación</a></li>
+        <li><a href="mailto:contacto@denthus.cl">contacto@denthus.cl</a></li>
+      </ul>
+      <div class="footer-copy">© 2025 Clínica Denthus · La Serena, Chile</div>
+    </div>
+  </div>
+</footer>
+
+<!-- =================== JS =================== -->
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* -- Navbar scroll effect -- */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  /* -- Mobile menu -- */
+  const hamburger = document.getElementById('navHamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+  }
+  document.addEventListener('click', e => {
+    if (!navbar.contains(e.target) && !mobileMenu.contains(e.target)) closeMobile();
+  });
+
+  /* -- Hero carousel -- */
+  (function () {
+    let idx = 0;
+    const total = 4;
+    const track = document.getElementById('heroTrack');
+    const dotsWrap = document.getElementById('heroDots');
+    const dots = dotsWrap.querySelectorAll('.hero-dot');
+
+    function goTo(i) {
+      idx = ((i % total) + total) % total;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      dots.forEach((d, j) => d.classList.toggle('active', j === idx));
+    }
+
+    document.getElementById('heroPrev').addEventListener('click', () => goTo(idx - 1));
+    document.getElementById('heroNext').addEventListener('click', () => goTo(idx + 1));
+    dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.idx)));
+
+    let autoplay = setInterval(() => goTo(idx + 1), 5000);
+    const hero = document.getElementById('hero');
+    hero.addEventListener('mouseenter', () => clearInterval(autoplay));
+    hero.addEventListener('mouseleave', () => { autoplay = setInterval(() => goTo(idx + 1), 5000); });
+
+    /* Touch swipe */
+    let tx = 0;
+    track.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 50) goTo(idx + (dx < 0 ? 1 : -1));
+    });
+  })();
+
+  /* -- Global bg canvas (subtle white-celeste ambient) -- */
+  (function () {
+    const canvas = document.getElementById('bg-canvas');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (!gl) return;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+
+    const frag = `precision mediump float;
+uniform float T; uniform vec2 R;
+vec3 p3(vec3 x){return x-floor(x*(1./289.))*289.;}
+vec2 p2(vec2 x){return x-floor(x*(1./289.))*289.;}
+vec3 pm(vec3 x){return p3(((x*34.)+1.)*x);}
+float sn(vec2 v){
+  const vec4 C=vec4(.211324865,.366025403,-.577350269,.024390244);
+  vec2 i=floor(v+dot(v,C.yy)); vec2 x0=v-i+dot(i,C.xx);
+  vec2 i1=(x0.x>x0.y)?vec2(1.,0.):vec2(0.,1.);
+  vec4 x12=x0.xyxy+C.xxzz; x12.xy-=i1; i=p2(i);
+  vec3 pp=pm(pm(i.y+vec3(0.,i1.y,1.))+i.x+vec3(0.,i1.x,1.));
+  vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);
+  m=m*m; m=m*m; vec3 xv=2.*fract(pp*C.www)-1.; vec3 h=abs(xv)-.5;
+  vec3 ox=floor(xv+.5); vec3 a0=xv-ox; m*=1.79284291-.85373472*(a0*a0+h*h);
+  vec3 g; g.x=a0.x*x0.x+h.x*x0.y; g.yz=a0.yz*x12.xz+h.yz*x12.yw;
+  return 130.*dot(m,g);
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/R; float asp=R.x/R.y, t=T*.025;
+  vec2 ua=vec2(uv.x*asp,uv.y), ctr=vec2(.5*asp,.5), dv=ua-ctr;
+  float dst=length(dv), ang=sin(t*.18)*0.9*exp(-dst*0.9);
+  float sv=sin(ang), cv=cos(ang);
+  vec2 sw=ctr+vec2(cv*dv.x-sv*dv.y,sv*dv.x+cv*dv.y); sw.x/=asp;
+  float n1=sn(sw*1.5+vec2(t*.28,t*.18));
+  float n2=sn(sw*3.-vec2(t*.20,t*.34))*.5;
+  float n3=sn(sw*5.2+vec2(t*.38,t*.10))*.25;
+  float n4=sn(sw*0.85+vec2(t*.09,t*.25))*.25;
+  float f=clamp((n1+n2+n3+n4)*.5+.5,0.,1.);
+  vec3 c0=vec3(0.96,0.99,1.00);
+  vec3 c1=vec3(0.86,0.95,0.99);
+  vec3 c2=vec3(0.72,0.88,0.96);
+  vec3 c3=vec3(0.55,0.79,0.92);
+  vec3 c4=vec3(0.38,0.68,0.87);
+  vec3 c5=vec3(0.22,0.56,0.80);
+  vec3 col=mix(c0,c1,smoothstep(0.,.22,f));
+  col=mix(col,c2,smoothstep(.22,.44,f));
+  col=mix(col,c3,smoothstep(.44,.62,f));
+  col=mix(col,c4,smoothstep(.62,.82,f));
+  col=mix(col,c5,smoothstep(.82,1.,f));
+  gl_FragColor=vec4(col,1.);
+}`;
+
+    function compile(src, type) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src); gl.compileShader(s); return s;
+    }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(`attribute vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }`, gl.VERTEX_SHADER));
+    gl.attachShader(prog, compile(frag, gl.FRAGMENT_SHADER));
+    gl.linkProgram(prog); gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const pLoc = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(pLoc);
+    gl.vertexAttribPointer(pLoc, 2, gl.FLOAT, false, 0, 0);
+
+    const tLoc = gl.getUniformLocation(prog, 'T');
+    const rLoc = gl.getUniformLocation(prog, 'R');
+    gl.uniform2f(rLoc, canvas.width, canvas.height);
+
+    window.addEventListener('resize', () => {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(rLoc, canvas.width, canvas.height);
+    });
+
+    const t0 = performance.now() - 100000;
+    let last = 0;
+    (function loop(ts) {
+      requestAnimationFrame(loop);
+      if (ts - last < 55) return;
+      last = ts;
+      gl.uniform1f(tLoc, (ts - t0) / 1000);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    })(0);
+  })();
+
+  /* -- Hero entrance animations -- */
+  const heroTl = gsap.timeline({ delay: 0.3 });
+  heroTl
+    .to('.hero-badge',    { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
+    .to('.hero-title',    { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, '-=0.45')
+    .to('.hero-sub',      { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.5')
+    .to('.hero-iso',      { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.4')
+    .to('.hero-ctas',     { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.4')
+    .to('.hero-dots-wrap',{ opacity: 1, duration: 0.5 }, '-=0.3')
+    .to('#scrollHint',    { opacity: 1, duration: 0.5 }, '-=0.3');
+
+  /* -- Scroll reveal -- */
+  document.querySelectorAll('.rv').forEach(el => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.85, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+    });
+  });
+  document.querySelectorAll('.rv-l').forEach(el => {
+    gsap.to(el, {
+      opacity: 1, x: 0, duration: 0.85, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+    });
+  });
+
+  /* -- Smooth anchor scroll -- */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (href === '#') return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
